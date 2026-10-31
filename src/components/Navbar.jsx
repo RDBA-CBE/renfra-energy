@@ -479,7 +479,7 @@ function NavbarContent() {
     {
       label: "About Us",
       href: "/about",
-      children: [{ title: "Clients", href: "/clients" }],
+      children: [{ title: "Our Profile", href: "/about" },{ title: "Clients", href: "/clients" }],
     },
     {
       label: "Our Solutions",
