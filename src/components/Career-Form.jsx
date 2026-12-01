@@ -6,6 +6,9 @@ import emailjs from "@emailjs/browser";
 const EMAILJS_SERVICE_ID = "service_lu7idzb";
 const EMAILJS_TEMPLATE_ID = "template_mj764se";
 const EMAILJS_PUBLIC_KEY = "c3_kKp9-KxCC0A86J";
+const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const RESUME_FILE_TYPES =
+  ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 const initialForm = {
   candidate_name: "",
@@ -38,9 +41,9 @@ const initialForm = {
   brief_summary: "",
 };
 
-const Field = ({ label, required, children }) => (
+const Field = ({ label, required, htmlFor, children }) => (
   <div className="flex flex-col gap-1.5">
-    <label className="text-sm font-semibold text-[#293E52]">
+    <label htmlFor={htmlFor} className="text-sm font-semibold text-[#293E52]">
       {label} {required && <span className="text-red-500">*</span>}
     </label>
     {children}
@@ -51,18 +54,7 @@ const inputCls =
   "w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-[#293E52] bg-white focus:outline-none focus:ring-2 focus:ring-[#3AB257]/40 focus:border-[#3AB257] transition placeholder:text-slate-400";
 const textareaCls = `${inputCls} resize-none`;
 
-export default function CareerForm() {
-  const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-
-  const handle = (e) =>
-    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("sending");
-    try {
-      const message = `
+const buildApplicationMessage = (form) => `
 CANDIDATE APPLICATION FORM
 ===========================
 
@@ -105,22 +97,44 @@ ${form.employment_history}
 
 --- BRIEF SUMMARY ---
 ${form.brief_summary}
-      `.trim();
+`.trim();
 
-      await emailjs.send(
+export default function CareerForm() {
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [resumeError, setResumeError] = useState("");
+  const message = buildApplicationMessage(form);
+
+  const handle = (e) =>
+    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+
+  const handleResumeChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file && file.size > MAX_RESUME_SIZE) {
+      e.target.value = "";
+      setResumeError("Resume must be 5 MB or smaller.");
+      return;
+    }
+
+    setResumeError("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    const formElement = e.currentTarget;
+
+    try {
+      await emailjs.sendForm(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.candidate_name,
-          reply_to: form.mail_id,
-          to_email: "info@renfraenergy.com",
-          subject: `Career Application – ${form.candidate_name} | ${form.seeking_position}`,
-          message,
-        },
+        formElement,
         EMAILJS_PUBLIC_KEY,
       );
       setStatus("success");
+      formElement.reset();
       setForm(initialForm);
+      setResumeError("");
     } catch (err) {
       console.error("EmailJS error status:", err?.status);
       console.error("EmailJS error text:", err?.text);
@@ -148,8 +162,19 @@ ${form.brief_summary}
 
         <form
           onSubmit={handleSubmit}
+          encType="multipart/form-data"
           className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 sm:p-10 flex flex-col gap-6"
         >
+          <input type="hidden" name="from_name" value={form.candidate_name} />
+          <input type="hidden" name="reply_to" value={form.mail_id} />
+          <input type="hidden" name="to_email" value="info@renfraenergy.com" />
+          <input
+            type="hidden"
+            name="subject"
+            value={`Career Application – ${form.candidate_name} | ${form.seeking_position}`}
+          />
+          <input type="hidden" name="message" value={message} />
+
           {/* Section: Personal Info */}
           <SectionTitle title="Personal Information" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -478,6 +503,29 @@ ${form.brief_summary}
               placeholder="Summarize your key roles and responsibilities throughout your work experience..."
               className={textareaCls}
             />
+          </Field>
+
+          <Field label="Upload Resume" required htmlFor="resume">
+            <input
+              id="resume"
+              name="resume"
+              type="file"
+              accept={RESUME_FILE_TYPES}
+              onChange={handleResumeChange}
+              required
+              aria-describedby={
+                resumeError ? "resume-help resume-error" : "resume-help"
+              }
+              className={`${inputCls} file:mr-3 file:rounded-lg file:border-0 file:bg-[#eef9f2] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#173b42]`}
+            />
+            <p id="resume-help" className="text-xs text-slate-500">
+              PDF or Word document, up to 5 MB.
+            </p>
+            {resumeError && (
+              <p id="resume-error" role="alert" className="text-sm text-red-600">
+                {resumeError}
+              </p>
+            )}
           </Field>
 
           {/* Submit */}

@@ -417,10 +417,15 @@ function NavbarContent() {
   const [investorRelations, setInvestorRelations] = useState([]);
   const [loadingSolutions, setLoadingSolutions] = useState(true);
   const [loadingInvestor, setLoadingInvestor] = useState(true);
+  const [hasMounted, setHasMounted] = useState(false);
 
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeTabParam = searchParams.get("tab");
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   /* ---------------- Fetch Solutions ---------------- */
   useEffect(() => {
@@ -498,25 +503,45 @@ function NavbarContent() {
     { label: "Contact Us", href: "/contact" },
   ];
 
+  const normalizePath = (path) =>
+    path === "/" ? "/" : path.replace(/\/+$/, "");
+  const currentPath = normalizePath(pathname || "/");
+  const isPathActive = (path) => {
+    const normalizedPath = normalizePath(path);
+    return (
+      currentPath === normalizedPath ||
+      (normalizedPath !== "/" && currentPath.startsWith(`${normalizedPath}/`))
+    );
+  };
+  const relatedRoutes = {
+    "/about": ["/clients"],
+    "/solutions": ["/solutions-details"],
+    "/operations-maintenance": ["/operations-maintenance-1"],
+    "/news": ["/news-details"],
+    "/career": ["/career-details"],
+  };
   const isActive = (href) => {
-    if (href === "/solutions/") {
-      return (
-        pathname === "/solutions" ||
-        pathname === "/solutions-details"
-      );
+    const normalizedHref = normalizePath(href);
+    if (normalizedHref === "/operations-maintenance" && !hasMounted) {
+      return false;
     }
-    return pathname === href;
+
+    return [normalizedHref, ...(relatedRoutes[normalizedHref] || [])].some(
+      isPathActive,
+    );
   };
 
   const isInvestorChildActive = (tabId) => {
-    return pathname === "/investor-relations" && activeTabParam === tabId;
+    return isPathActive("/investor-relations") && activeTabParam === tabId;
   };
 
-  const isInvestorRelationsActive = () => {
-    return pathname === "/investor-relations";
-  };
+  const isInvestorRelationsActive = () => isPathActive("/investor-relations");
 
-  const isAboutActive = () => pathname === "/about" || pathname === "/clients";
+  const isAboutActive = () => isActive("/about");
+
+  const isSolutionChildActive = (child) =>
+    isPathActive("/solutions-details") &&
+    searchParams.get("id") === child.data_uniq_id;
 
   const [openMobileMenu, setOpenMobileMenu] = useState(null);
 
@@ -551,6 +576,7 @@ function NavbarContent() {
                     <div className="flex items-center gap-1 cursor-pointer font-bold text-[#293E52]">
                       <Link
                         href={item.href}
+                        aria-current={isActive(item.href) ? "page" : undefined}
                         className={`text-sm ${isActive(item.href)
                             ? "bg-gradient-to-r from-[#3AB257] to-[#329ACD] bg-clip-text text-transparent"
                             : "hover:text-teal-600"
@@ -584,7 +610,14 @@ function NavbarContent() {
                           <Link
                             key={child.data_uniq_id}
                             href={`/solutions-details/?id=${child.data_uniq_id}`}
-                            className="block px-5 py-3 text-sm text-[#293E52] hover:bg-gray-100 rounded-xl"
+                            aria-current={
+                              isSolutionChildActive(child) ? "page" : undefined
+                            }
+                            className={`block px-5 py-3 text-sm rounded-xl ${
+                              isSolutionChildActive(child)
+                                ? "bg-[#eef9f2] font-semibold text-[#173b42]"
+                                : "text-[#293E52] hover:bg-gray-100"
+                            }`}
                           >
                             {child.title}
                           </Link>
@@ -605,6 +638,7 @@ function NavbarContent() {
                     <div className="flex items-center gap-1 cursor-pointer font-bold text-[#293E52]">
                       <Link
                         href={item.href}
+                        aria-current={isAboutActive() ? "page" : undefined}
                         className={`text-sm ${isAboutActive()
                             ? "bg-gradient-to-r from-[#3AB257] to-[#329ACD] bg-clip-text text-transparent"
                             : "hover:text-teal-600"
@@ -631,7 +665,14 @@ function NavbarContent() {
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-5 py-3 text-sm text-[#293E52] hover:bg-gray-100 rounded-xl"
+                          aria-current={
+                            isPathActive(child.href) ? "page" : undefined
+                          }
+                          className={`block px-5 py-3 text-sm rounded-xl ${
+                            isPathActive(child.href)
+                              ? "bg-[#eef9f2] font-semibold text-[#173b42]"
+                              : "text-[#293E52] hover:bg-gray-100"
+                          }`}
                         >
                           {child.title}
                         </Link>
@@ -651,6 +692,9 @@ function NavbarContent() {
                             ? "bg-gradient-to-r from-[#3AB257] to-[#329ACD] bg-clip-text text-transparent"
                             : "hover:text-teal-600"
                           }`}
+                        aria-current={
+                          isInvestorRelationsActive() ? "page" : undefined
+                        }
                       >
                         Investor Relations
                       </span>
@@ -703,6 +747,7 @@ function NavbarContent() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
                   className={`text-sm transition-colors font-bold ${isActive(item.href)
                       ? "bg-gradient-to-r from-[#3AB257] to-[#329ACD] bg-clip-text text-transparent"
                       : "text-[#293E52] hover:text-teal-600"
@@ -768,6 +813,13 @@ function NavbarContent() {
                       <Link
                         href={item.href}
                         onClick={() => setIsOpen(false)}
+                        aria-current={
+                          (item.label === "About Us" && isAboutActive()) ||
+                          (item.label === "Our Solutions" &&
+                            isActive(item.href))
+                            ? "page"
+                            : undefined
+                        }
                         className={
                           (item.label === "About Us" && isAboutActive()) ||
                             (item.label === "Our Solutions" && isActive(item.href))
@@ -785,6 +837,9 @@ function NavbarContent() {
                             ? "bg-gradient-to-r from-[#3AB257] to-[#329ACD] bg-clip-text text-transparent"
                             : ""
                           }`}
+                        aria-current={
+                          isInvestorRelationsActive() ? "page" : undefined
+                        }
                       >
                         {item.label}
                       </button>
@@ -823,7 +878,14 @@ function NavbarContent() {
                               key={child.href}
                               href={child.href}
                               onClick={() => setIsOpen(false)}
-                              className="text-base text-[#293E52]"
+                              aria-current={
+                                isSolutionChildActive(child) ? "page" : undefined
+                              }
+                              className={`text-base font-medium transition-colors ${
+                                isSolutionChildActive(child)
+                                  ? "text-[#3AB257] font-bold"
+                                  : "text-[#293E52]"
+                              }`}
                             >
                               {child.title}
                             </Link>
@@ -836,7 +898,14 @@ function NavbarContent() {
                               key={child.href}
                               href={child.href}
                               onClick={() => setIsOpen(false)}
-                              className="text-base text-[#293E52]"
+                              aria-current={
+                                isPathActive(child.href) ? "page" : undefined
+                              }
+                              className={`text-base font-medium transition-colors ${
+                                isPathActive(child.href)
+                                  ? "text-[#3AB257] font-bold"
+                                  : "text-[#293E52]"
+                              }`}
                             >
                               {child.title}
                             </Link>
@@ -866,7 +935,12 @@ function NavbarContent() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="border-b border-gray-200 py-4 text-lg font-semibold text-[#293E52]"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`border-b border-gray-200 py-4 text-lg font-semibold transition-colors ${
+                    isActive(item.href)
+                      ? "text-[#3AB257]"
+                      : "text-[#293E52]"
+                  }`}
                 >
                   {item.label}
                 </Link>

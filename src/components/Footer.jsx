@@ -483,13 +483,18 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-8 gap-6 mb-2">
             {/* Left Section - Logo and Social */}
             <div className="md:col-span-2 lg:col-span-2 flex flex-col items-start lg:ml-2">
-              <div className="mb-4">
-                {/* Logo Circle */}
-                <div className="flex items-center ">
-                  <div className="flex items-center">
-                    <img src="/images/logow.svg" alt="Logo" className="w-50 h-50 object-contain" />
-                  </div>
-                </div>
+              <div className="mb-4 flex w-full flex-wrap items-center justify-center gap-3 lg:justify-center xl:justify-start">
+                <img
+                  src="/images/logow.svg"
+                  alt="Renfra Energy"
+                  className="h-40 w-40 object-contain"
+                /><br/><br/>
+                <img
+                  src="/images/Certification-Badge_.png.webp"
+                  alt="Great Place to Work Certified, India, April 2026–April 2027"
+                  className="h-36 w-20 shrink-0 object-contain"
+                  loading="lazy"
+                />
               </div>
 
               {/* Social Media Icons */}
@@ -608,7 +613,10 @@ export default function Footer() {
                   <div>
                     <p className="text-white text-sm font-medium">Email Us</p>
                     <a href="mailto:info@renfraenergy.com" className="text-gray-400 text-sm ">
-                      info@renfraenergy.com
+                      For Project Enquiries : info@renfraenergy.com
+                    </a>{" "}<br />
+                      <a href="mailto:careers@renfraenergy.com" className="text-gray-400 text-sm ">
+                      For Career Enquiries : careers@renfraenergy.com
                     </a>{" "}
                   </div>
                 </div>
