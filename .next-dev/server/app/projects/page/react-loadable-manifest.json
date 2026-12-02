@@ -1,0 +1,11 @@
+{
+  "[project]/src/components/LiveProCom.jsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/LiveProCom.jsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/node_modules_8dc5a9aa._.js",
+      "static/chunks/src_components_LiveProCom_jsx_cc3b2889._.js",
+      "static/chunks/node_modules_leaflet_dist_leaflet_ef5f0413.css",
+      "static/chunks/src_components_LiveProCom_jsx_de12c284._.js"
+    ]
+  }
+}

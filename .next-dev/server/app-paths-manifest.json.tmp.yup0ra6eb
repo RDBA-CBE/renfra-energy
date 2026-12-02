@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/bess-solar-tracking/page": "app/bess-solar-tracking/page.js",
+  "/career/page": "app/career/page.js",
+  "/operations-maintenance/page": "app/operations-maintenance/page.js",
+  "/page": "app/page.js",
+  "/projects/page": "app/projects/page.js",
+  "/solutions-details/page": "app/solutions-details/page.js"
+}
