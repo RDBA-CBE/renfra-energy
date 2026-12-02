@@ -110,7 +110,7 @@ export default function BessSolarTrackingPage() {
     <main className="bg-white text-[#1A2C3B]">
       <InnerBannersol
         title="Bess Solar Tracking"
-        bgImage={imagePath("RENEWABLE ENERGY SOLUTIONS.jpg")}
+        bgImage={imagePath("RENEWABLE-ENERGY-SOLUTIONS.jpg")}
       />
 
       <section className="mx-auto grid max-w-[85rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8 lg:py-20 2xl:max-w-[90rem]">
@@ -303,7 +303,7 @@ export default function BessSolarTrackingPage() {
         </div>
         <div className="relative h-[320px] overflow-hidden rounded-3xl lg:h-[420px]">
           <Image
-            src={imagePath("tracking-2.jf")}
+            src={imagePath("tracking-2.jpg")}
             alt="Solar PV infrastructure supporting integrated energy storage"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
