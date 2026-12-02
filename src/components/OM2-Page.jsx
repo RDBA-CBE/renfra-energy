@@ -81,9 +81,9 @@ function SectionHeading({ eyebrow, title, description }) {
 export default function OM2Page() {
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef9f2] via-white to-[#f0f9ff] px-5 py-14 sm:px-8 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef9f2] via-white to-[#f0f9ff] py-14 sm:py-20">
         <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#3AB257]/10 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="relative mx-auto grid max-w-[85rem] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-8 2xl:max-w-[90rem]">
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c6edd3] bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#173b42]">
               <Sun className="h-4 w-4 text-[#3AB257]" />
@@ -140,8 +140,8 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="End-to-end support"
             title="Our Solar O&M Services"
@@ -170,8 +170,8 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf8] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+      <section className="bg-[#f7faf8] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-[85rem] gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16 lg:px-8 2xl:max-w-[90rem]">
           <div>
             <SectionHeading
               eyebrow="The Renfra advantage"
@@ -195,8 +195,8 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Outcomes that matter"
             title="Value We Deliver"
@@ -220,8 +220,8 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf8] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-[#f7faf8] py-16 sm:py-20">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Solar asset expertise"
             title="Sectors We Serve"
@@ -244,24 +244,26 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#193F3D] to-[#205c62] px-6 py-10 text-center shadow-xl sm:px-12 sm:py-14">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8de3a1]">
-            Powering Performance. Sustaining Clean Energy.
-          </p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-2xl font-bold leading-tight text-white sm:text-3xl">
-            Keep your solar plant efficient, compliant, and future-ready.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            With Renfra Energy’s Solar O&amp;M expertise, your plant keeps
-            delivering clean power and dependable returns year after year.
-          </p>
-          <a
-            href="/contact"
-            className="mt-7 inline-flex rounded-full bg-white px-7 py-3 text-sm font-bold text-[#193F3D] transition hover:-translate-y-0.5 hover:bg-[#eef9f2]"
-          >
-            Get a Quote
-          </a>
+      <section className="py-14 sm:py-20">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
+          <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#193F3D] to-[#205c62] px-6 py-10 text-center shadow-xl sm:px-12 sm:py-14">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8de3a1]">
+              Powering Performance. Sustaining Clean Energy.
+            </p>
+            <h2 className="mx-auto mt-4 max-w-3xl text-2xl font-bold leading-tight text-white sm:text-3xl">
+              Keep your solar plant efficient, compliant, and future-ready.
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              With Renfra Energy’s Solar O&amp;M expertise, your plant keeps
+              delivering clean power and dependable returns year after year.
+            </p>
+            <a
+              href="/contact"
+              className="mt-7 inline-flex rounded-full bg-white px-7 py-3 text-sm font-bold text-[#193F3D] transition hover:-translate-y-0.5 hover:bg-[#eef9f2]"
+            >
+              Get a Quote
+            </a>
+          </div>
         </div>
       </section>
     </div>

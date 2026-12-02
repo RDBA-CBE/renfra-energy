@@ -578,7 +578,7 @@ export default function Footer() {
                     href="/bess-solar-tracking"
                     className="text-gray-300 hover:text-green-400 transition-colors text-sm"
                   >
-                    Solar PV &amp; BESS
+                    Bess Solar Tracking
                   </a>
                 </li>
               </ul>
@@ -607,10 +607,10 @@ export default function Footer() {
                   <div>
                     <p className="text-white text-sm font-medium">Call Us</p>
                     <a href="tel:+917094488909" className="text-gray-400 text-sm ">
-                      For Project Enquiries : +91 70944 88909
+                      Project Enquiries : +91 70944 88909
                     </a>{" "} <br />
                     <a href="tel:+919965515120" className="text-gray-400 text-sm ">
-                      For Career Enquiries : +91 99655 15120
+                     Career Enquiries : +91 99655 15120
                     </a>{" "}
                   </div>
                 </div>
@@ -621,10 +621,10 @@ export default function Footer() {
                   <div>
                     <p className="text-white text-sm font-medium">Email Us</p>
                     <a href="mailto:info@renfraenergy.com" className="text-gray-400 text-sm ">
-                      For Project Enquiries : info@renfraenergy.com
+                     Project Enquiries : info@renfraenergy.com
                     </a>{" "}<br />
                       <a href="mailto:careers@renfraenergy.com" className="text-gray-400 text-sm ">
-                      For Career Enquiries : careers@renfraenergy.com
+                    Career Enquiries : careers@renfraenergy.com
                     </a>{" "}
                   </div>
                 </div>

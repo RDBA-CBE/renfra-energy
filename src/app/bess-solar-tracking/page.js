@@ -9,7 +9,7 @@ const solutions = [
     id: "tracking",
     eyebrow: "Solar tracking system integrated with BESS",
     title: "Solar Tracking + BESS",
-    image: "Solar Tracking System Integrated with BESS.jfif",
+    image: "Solar Tracking System Integrated with BESS.jpg",
     description:
       "ReNfra offers solar tracking solutions integrated with Battery Energy Storage Systems to improve solar energy utilization. Tracking technology enables photovoltaic modules to follow the sun's movement, helping maximize generation throughout the day. Surplus energy can be stored and utilized based on demand and operational requirements.",
     features: [
@@ -26,7 +26,7 @@ const solutions = [
     id: "fixed-tilt",
     eyebrow: "Fixed-tilt solar system integrated with BESS",
     title: "Fixed-Tilt Solar + BESS",
-    image: "Fixed-Tilt Solar System Integrated with BESS.jfif",
+    image: "Fixed-Tilt Solar System Integrated with BESS.jpg",
     description:
       "ReNfra provides fixed-tilt solar power solutions integrated with Battery Energy Storage Systems, combining conventional solar infrastructure with advanced energy storage. Solar energy generated during peak periods can be stored and strategically used when solar generation is lower or energy demand is higher.",
     features: [
@@ -43,7 +43,7 @@ const solutions = [
     id: "pipeline",
     eyebrow: "Upcoming utility-scale solar projects with BESS",
     title: "Utility-Scale Solar + BESS",
-    image: "Upcoming Utility-Scale Solar Projects with BESS.jfif",
+    image: "Upcoming Utility-Scale Solar Projects with BESS.jpg",
     description:
       "As part of our renewable energy expansion strategy, ReNfra is developing a pipeline of large-scale solar projects integrated with Battery Energy Storage Systems. These projects are intended to strengthen renewable integration through scalable storage, advanced energy management, and efficient power utilization.",
     features: [
@@ -72,19 +72,19 @@ const portfolio = [
     capacity: "3 MWp",
     title: "Solar Tracking + BESS",
     status: "Project capacity",
-    image: "3MW.jfif",
+    image: "3MW.jpg",
   },
   {
     capacity: "5 MW",
     title: "Fixed-Tilt + BESS",
     status: "Ongoing",
-    image: "5 MW.jfif",
+    image: "5 MW.jpg",
   },
   {
     capacity: "50 MW",
     title: "Solar + BESS",
     status: "Pipeline",
-    image: "58 MW.jfif",
+    image: "58 MW.jpg",
   },
 ];
 
@@ -110,10 +110,10 @@ export default function BessSolarTrackingPage() {
     <main className="bg-white text-[#1A2C3B]">
       <InnerBannersol
         title="Bess Solar Tracking"
-        bgImage={imagePath("RENEWABLE ENERGY SOLUTIONS.jfif")}
+        bgImage={imagePath("RENEWABLE ENERGY SOLUTIONS.jpg")}
       />
 
-      <section className="mx-auto grid max-w-[85rem] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-10 lg:py-20">
+      <section className="mx-auto grid max-w-[85rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8 lg:py-20 2xl:max-w-[90rem]">
         <SectionHeading
           eyebrow="Overview"
           title="Power generation and storage, working together"
@@ -141,7 +141,7 @@ export default function BessSolarTrackingPage() {
       </section>
 
       <section className="bg-[#f4f8f7] py-16 sm:py-20">
-        <div className="mx-auto max-w-[85rem] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Our integrated solar & BESS solutions"
             title="Designed around how energy is generated and used"
@@ -204,7 +204,7 @@ export default function BessSolarTrackingPage() {
 
       <section
         id="portfolio"
-        className="mx-auto max-w-[85rem] px-5 py-16 sm:px-8 lg:px-10 lg:py-20"
+        className="mx-auto max-w-[85rem] px-4 py-16 sm:px-6 lg:px-8 lg:py-20 2xl:max-w-[90rem]"
       >
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <SectionHeading
@@ -252,7 +252,7 @@ export default function BessSolarTrackingPage() {
       </section>
 
       <section className="bg-[#f4f8f7] py-16 sm:py-20">
-        <div className="mx-auto max-w-[85rem] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Benefits of solar + BESS"
             title="More flexibility from every unit of clean energy"
@@ -276,7 +276,7 @@ export default function BessSolarTrackingPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[85rem] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:px-10 lg:py-20">
+      <section className="mx-auto grid max-w-[85rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-20 2xl:max-w-[90rem]">
         <div>
           <SectionHeading
             eyebrow="ReNfra's commitment"
@@ -303,7 +303,7 @@ export default function BessSolarTrackingPage() {
         </div>
         <div className="relative h-[320px] overflow-hidden rounded-3xl lg:h-[420px]">
           <Image
-            src={imagePath("tracking-2.jfif")}
+            src={imagePath("tracking-2.jf")}
             alt="Solar PV infrastructure supporting integrated energy storage"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
