@@ -478,6 +478,14 @@ function NavbarContent() {
     fetchInvestorRelations();
   }, []);
 
+  const solutionMenuItems = [
+    ...solutions.map((solution) => ({
+      ...solution,
+      href: `/solutions-details/?id=${solution.data_uniq_id}`,
+    })),
+    { title: "Bess Solar Tracking", href: "/bess-solar-tracking" },
+  ];
+
   /* ---------------- Navigation ---------------- */
   const navItems = [
     { label: "Home", href: "/" },
@@ -489,7 +497,7 @@ function NavbarContent() {
     {
       label: "Our Solutions",
       href: "/solutions/",
-      children: solutions,
+      children: solutionMenuItems,
     },
     {
       label: "Investor Relations",
@@ -515,7 +523,7 @@ function NavbarContent() {
   };
   const relatedRoutes = {
     "/about": ["/clients"],
-    "/solutions": ["/solutions-details"],
+    "/solutions": ["/solutions-details", "/bess-solar-tracking"],
     "/operations-maintenance": ["/operations-maintenance-1"],
     "/news": ["/news-details"],
     "/career": ["/career-details"],
@@ -540,8 +548,10 @@ function NavbarContent() {
   const isAboutActive = () => isActive("/about");
 
   const isSolutionChildActive = (child) =>
-    isPathActive("/solutions-details") &&
-    searchParams.get("id") === child.data_uniq_id;
+    child.href
+      ? isPathActive(child.href)
+      : isPathActive("/solutions-details") &&
+        searchParams.get("id") === child.data_uniq_id;
 
   const [openMobileMenu, setOpenMobileMenu] = useState(null);
 
@@ -608,8 +618,8 @@ function NavbarContent() {
                       ) : item.children.length > 0 ? (
                         item.children.map((child) => (
                           <Link
-                            key={child.data_uniq_id}
-                            href={`/solutions-details/?id=${child.data_uniq_id}`}
+                            key={child.href}
+                            href={child.href}
                             aria-current={
                               isSolutionChildActive(child) ? "page" : undefined
                             }

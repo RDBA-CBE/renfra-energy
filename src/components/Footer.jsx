@@ -573,6 +573,14 @@ export default function Footer() {
                 ) : (
                   <li className="text-gray-400 text-sm">Loading solutions...</li>
                 )}
+                <li>
+                  <a
+                    href="/bess-solar-tracking"
+                    className="text-gray-300 hover:text-green-400 transition-colors text-sm"
+                  >
+                    Solar PV &amp; BESS
+                  </a>
+                </li>
               </ul>
             </div>
 

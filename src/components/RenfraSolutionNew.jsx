@@ -33,6 +33,14 @@ export default function RenfraSolutionNew() {
       description:
         "As a provider of end-to-end energy solutions, Renfra Energy manufactures and builds Energy Storage Systems for our clients, enabling a more efficient, reliable power supply to their facilities.",
     },
+    {
+      id: "4",
+      fallbackImage: "/images/bress-solar/3MW.jfif",
+      title: "Solar PV & BESS",
+      description:
+        "Integrated solar PV and battery energy storage solutions for a more flexible energy future.",
+      href: "/bess-solar-tracking",
+    },
   ];
 
   useEffect(() => {
@@ -158,7 +166,7 @@ export default function RenfraSolutionNew() {
                 }}
               >
                 <Link
-                  href={`/solutions-details/?id=${encodeURIComponent(solutionDetails[card.id]?.id || card.id)}`}
+                  href={card.href || `/solutions-details/?id=${encodeURIComponent(solutionDetails[card.id]?.id || card.id)}`}
                   className="group relative block h-full overflow-hidden rounded-2xl bg-[#173b42] shadow-[0_24px_64px_rgba(11,37,40,0.3)] transition-[transform,filter] duration-150 ease-out"
                   style={{
                     transform: "scale(var(--stack-scale, 1))",
