@@ -35,7 +35,7 @@ export default function RenfraSolutionNew() {
     },
     {
       id: "4",
-      fallbackImage: "/images/bress-solar/3MW.jfif",
+      fallbackImage: "/images/bress-solar/3MW.jpg",
       title: "Bess Solar Tracking",
       description:
         "Integrated solar PV and battery energy storage solutions for a more flexible energy future.",
