@@ -581,7 +581,7 @@ function NavbarContent() {
                 href: "/solutions-details/?id=".concat(solution.data_uniq_id)
             })),
         {
-            title: "Bess Solar Tracking",
+            title: "BESS Solar Tracking",
             href: "/bess-solar-tracking"
         }
     ];
@@ -1825,7 +1825,7 @@ function Footer() {
                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                                             href: "/bess-solar-tracking",
                                                             className: "text-gray-300 hover:text-green-400 transition-colors text-sm",
-                                                            children: "Bess Solar Tracking"
+                                                            children: "BESS Solar Tracking"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/Footer.jsx",
                                                             lineNumber: 577,

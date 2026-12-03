@@ -109,7 +109,7 @@ export default function BessSolarTrackingPage() {
   return (
     <main className="bg-white text-[#1A2C3B]">
       <InnerBannersol
-        title="Bess Solar Tracking"
+        title="BESS Solar Tracking"
         bgImage={imagePath("RENEWABLE-ENERGY-SOLUTIONS.jpg")}
       />
 

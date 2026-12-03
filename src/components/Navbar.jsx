@@ -483,7 +483,7 @@ function NavbarContent() {
       ...solution,
       href: `/solutions-details/?id=${solution.data_uniq_id}`,
     })),
-    { title: "Bess Solar Tracking", href: "/bess-solar-tracking" },
+    { title: "BESS Solar Tracking", href: "/bess-solar-tracking" },
   ];
 
   /* ---------------- Navigation ---------------- */

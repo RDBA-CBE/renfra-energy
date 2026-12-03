@@ -578,7 +578,7 @@ export default function Footer() {
                     href="/bess-solar-tracking"
                     className="text-gray-300 hover:text-green-400 transition-colors text-sm"
                   >
-                    Bess Solar Tracking
+                    BESS Solar Tracking
                   </a>
                 </li>
               </ul>
