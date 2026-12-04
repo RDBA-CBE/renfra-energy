@@ -581,6 +581,14 @@ export default function Footer() {
                     BESS Solar Tracking
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="/pss"
+                    className="text-gray-300 hover:text-green-400 transition-colors text-sm"
+                  >
+                    PSS
+                  </a>
+                </li>
               </ul>
             </div>
 

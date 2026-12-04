@@ -484,6 +484,7 @@ function NavbarContent() {
       href: `/solutions-details/?id=${solution.data_uniq_id}`,
     })),
     { title: "BESS Solar Tracking", href: "/bess-solar-tracking" },
+    { title: "PSS", href: "/pss" },
   ];
 
   /* ---------------- Navigation ---------------- */
@@ -523,7 +524,7 @@ function NavbarContent() {
   };
   const relatedRoutes = {
     "/about": ["/clients"],
-    "/solutions": ["/solutions-details", "/bess-solar-tracking"],
+    "/solutions": ["/solutions-details", "/bess-solar-tracking", "/pss"],
     "/operations-maintenance": ["/operations-maintenance-1"],
     "/news": ["/news-details"],
     "/career": ["/career-details"],

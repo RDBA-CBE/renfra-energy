@@ -41,6 +41,14 @@ export default function RenfraSolutionNew() {
         "Integrated solar PV and battery energy storage solutions for a more flexible energy future.",
       href: "/bess-solar-tracking",
     },
+    {
+      id: "5",
+      fallbackImage: "/images/pss/substation-transmission.jpg",
+      title: "PSS",
+      description:
+        "Power substation and transmission infrastructure for reliable renewable energy evacuation.",
+      href: "/pss",
+    },
   ];
 
   useEffect(() => {
