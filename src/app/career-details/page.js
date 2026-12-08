@@ -19,6 +19,7 @@ function JobDetailsContent() {
   const [noJobFound, setNoJobFound] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
 
   const [formData, setFormData] = useState({
@@ -30,7 +31,7 @@ function JobDetailsContent() {
     cv: "",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
 
   // 🚀 FETCH JOB DETAILS
   useEffect(() => {
