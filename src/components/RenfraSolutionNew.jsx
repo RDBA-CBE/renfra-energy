@@ -43,7 +43,7 @@ export default function RenfraSolutionNew() {
     },
     {
       id: "5",
-      fallbackImage: "/images/pss/substation-transmission.jpg",
+      fallbackImage: "/images/pss/pss-1.jpeg",
       title: "PSS",
       description:
         "Power substation and transmission infrastructure for reliable renewable energy evacuation.",

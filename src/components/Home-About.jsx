@@ -4,7 +4,6 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { axiosGet } from "@/lib/api";
 
 function AnimatedCounter({ value }) {
   const [count, setCount] = useState(0);
@@ -488,41 +487,22 @@ function StatIcon({ index, title }) {
 }
 
 export default function AboutUsSection() {
-  const stats = [
-    { img: "/images/abt3.png", number: "650MW", label: "Solar" },
-    { img: "/images/sol2.png", number: "99MW", label: "Wind" },
-    {
-      img: "/images/sol4.png",
-      number: "28MWh wip",
-      label: "Battery Energy Storage System",
-    },
-    {
-      img: "/images/sol5.png",
-      number: "500MW",
-      label: "Operation & Maintenance",
-    },
-  ];
-
-  const [statusCard, setStatusCard] = useState([]);
+  const statusCard = [
+    { value: "425.85MW", sub: "(551.934MWp)", label: "Solar Project",  icon: "solar" },
+    { value: "56.1MW",   sub: null,           label: "Wind Project",   icon: "wind" },
+    { value: "3.42MWh",  sub: null,           label: "Battery Energy", icon: "battery" },
+    { value: "497.95MW", sub: "(572.634MWp)", label: "Total O&M", icon: "om" },
+  ].map(({ value, sub, label, icon }) => ({
+    value,
+    title: label,
+    sub,
+    icon,
+  }));
   // Animation variants for Framer Motion
   const fadeUp = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0 },
   };
-
-  const fetchData = async () => {
-    axiosGet
-      .get(`masters/home/get/?web_sts=1&active_status=1`)
-      .then((response) => {
-        setStatusCard(response.data.data);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-      });
-  };
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   return (
     <section className="w-full bg-background py-12 md:pt-16 md:pb-12 lg:pt-20 lg:pb-10">
@@ -663,6 +643,9 @@ export default function AboutUsSection() {
                   <p className="text-2xl md:text-3xl font-bold text-[#293E52]">
                     <AnimatedCounter value={stat.value} />
                   </p>
+                  {stat.sub && (
+                    <p className="text-lg text-gray-800 font-medium mt-0.5">{stat.sub}</p>
+                  )}
                   <p className="text-sm md:text-base text-[#293E52] mt-1">
                     {stat.title}
                   </p>
@@ -671,6 +654,56 @@ export default function AboutUsSection() {
             ))}
           </div>
         </div>
+
+        {/* O&M Take Over Section */}
+        <motion.div
+          className="mt-6 overflow-hidden rounded-2xl border border-border shadow-lg shadow-[#293E52]/5"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+          <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#f7faf8] via-white to-[#edf8f0] p-6 sm:p-8 lg:p-10">
+              <div className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-[#3CA948]/5" />
+              <div className="relative z-10 flex items-center gap-5">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-dashed border-[#3CA948]/50 bg-white shadow-sm sm:h-24 sm:w-24">
+                  <div className="h-14 w-14 sm:h-16 sm:w-16">
+                    <StatIcon index={3} title="O&M Take Over" />
+                  </div>
+                </div>
+                <div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#3CA948]">
+                    O&amp;M Take Over
+                  </p>
+                  <p className="text-3xl font-bold leading-none tracking-tight text-[#293E52] sm:text-4xl">
+                    <AnimatedCounter value="16MW" />
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-gray-500 sm:text-base">
+                    20.7MWp
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="relative flex flex-col justify-center overflow-hidden bg-[#293E52] px-6 py-8 text-white sm:px-8 lg:px-10">
+              <div className="absolute -bottom-16 -right-10 h-44 w-44 rounded-full bg-[#3CA948]/10" />
+              <div className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-white/5" />
+              <div className="relative z-10">
+                <div className="mb-5 h-0.5 w-10 bg-[#3CA948]" />
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#55c46b]">
+                  Operations &amp; Maintenance
+                </p>
+                <h3 className="mt-3 text-xl font-bold leading-snug sm:text-2xl">
+                  Capacity taken over from existing renewable installations
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
+                  Dedicated operations and maintenance for renewable assets.
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );

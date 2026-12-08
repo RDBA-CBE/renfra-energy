@@ -25,7 +25,7 @@ const capabilities = [
 const projects = [
   {
     title: "Kombukaranatham PSS",
-    image: "kombukaranatham-pss.png",
+    image: "pss-1.jpeg",
     capacity: "50 MW",
     source: "Solar power",
     commissionDate: "13 June 2025",
@@ -39,7 +39,7 @@ const projects = [
   },
   {
     title: "Srimoolakarai PSS",
-    image: "srimoolakarai-pss.png",
+    image: "pss-2.jpeg",
     capacity: "50 MW",
     source: "Solar power",
     commissionDate: "2 May 2026",
@@ -54,7 +54,7 @@ const projects = [
   },
   {
     title: "Vijayapuri PSS",
-    image: "vijayapuri-pss.png",
+    image: "pss-3.jpeg",
     capacity: "50 MW",
     source: "Solar power",
     commissionDate: "2 December 2026",
@@ -106,8 +106,8 @@ export default function PSSPage() {
   return (
     <main className="bg-white text-[#1A2C3B]">
       <InnerBannersol
-        title="PSS"
-        bgImage={imagePath("substation-transmission.jpg")}
+        title="Power Substation & Transmission Infrastructure"
+        bgImage="/images/pss/pss-1.jpeg"
       />
 
       <section className="mx-auto grid max-w-[85rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8 lg:py-20 2xl:max-w-[90rem]">
@@ -243,7 +243,7 @@ export default function PSSPage() {
         </div>
         <div className="relative h-[320px] overflow-hidden rounded-3xl lg:h-[420px]">
           <Image
-            src={imagePath("renewable-grid.jpg")}
+            src="/images/pss/pss-2.jpeg"
             alt="Renewable power infrastructure connected to the grid"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

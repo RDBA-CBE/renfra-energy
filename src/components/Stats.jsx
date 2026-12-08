@@ -4,10 +4,47 @@ import { axiosGet } from "@/lib/api";
 import { IMG_ENDPOINT } from "@/lib/config";
 import React, { useEffect, useState } from "react";
 
+const STATIC_STATS = [
+  {
+    data_uniq_id: "static-bess",
+    position: "",
+    image_path: "/images/sol4.png",
+    isLocalImage: true,
+    image_name: "Battery energy storage",
+    value: "3.42 MWh ",
+    title: "BESS",
+  },
+  {
+    data_uniq_id: "static-om",
+    position: "",
+    image_path: "/images/sol5.png",
+    isLocalImage: true,
+    image_name: "Operations and maintenance",
+    value: "497.95 MW",
+    title: "O&M",
+  },
+  {
+    data_uniq_id: "static-solar",
+    position: "",
+    image_path: "/images/abt3.png",
+    isLocalImage: true,
+    image_name: "Solar energy",
+    value: "425.85 MW ",
+    title: "Solar",
+  },
+  {
+    data_uniq_id: "static-co2",
+    position: "",
+    image_path: "/images/abt4.png",
+    isLocalImage: true,
+    image_name: "CO2e reduction",
+    value: "564,610 MT",
+    title: "CO₂e reduction committed",
+  },
+];
+
 export default function StatsSection() {
-
-
-const [solutionsCard,setSolutionsCard] = useState([])
+  const [solutionsCard, setSolutionsCard] = useState(STATIC_STATS);
   const [loading, setLoading] = useState(false)
 
   
@@ -15,10 +52,13 @@ const [solutionsCard,setSolutionsCard] = useState([])
         try {
           setLoading(true);
           const response = await axiosGet.get(`masters/about/get/?web_sts=1&active_status=1`);
-          setSolutionsCard(response.data.data || []);
+          const apiStats = response.data.data;
+          setSolutionsCard(
+            Array.isArray(apiStats) && apiStats.length > 0 ? apiStats : STATIC_STATS
+          );
         } catch (error) {
           console.error("Error:", error);
-          setSolutionsCard([]); 
+          setSolutionsCard(STATIC_STATS);
         } finally {
           setLoading(false);
         }
@@ -28,7 +68,7 @@ const [solutionsCard,setSolutionsCard] = useState([])
         fetchData();
       }, []);
 
-      if (loading) {
+      if (loading && solutionsCard.length === 0) {
         return (
           <section className="w-full py-16 text-center text-[#293E52] text-lg font-semibold">
             Loading...
@@ -59,13 +99,13 @@ const [solutionsCard,setSolutionsCard] = useState([])
       {/* Stats Cards Container */}
       <div className="relative z-10 container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto relative">
-          {solutionsCard.map((stat, index) => (
+          {STATIC_STATS.map((stat, index) => (
             <div
               key={stat.data_uniq_id || index}
-              className={`relative flex justify-center ${stat.position}`}
+              className={`relative flex justify-center ${stat.position || ""}`}
             >
               {/* Connecting Line */}
-              {index < stat.length - 1 && (
+              {index < solutionsCard.length - 1 && (
                 <div className="hidden md:block absolute top-1/2 left-full w-full h-0.5 bg-teal-600/30 -translate-y-1/2"></div>
               )}
 
@@ -75,7 +115,11 @@ const [solutionsCard,setSolutionsCard] = useState([])
                   {/* Image */}
                   <div className="mb-2 w-12 h-12">
                     <img
-                      src={`${IMG_ENDPOINT}${stat.image_path}`}
+                      src={
+                        stat.isLocalImage
+                          ? stat.image_path
+                          : `${IMG_ENDPOINT}${stat.image_path}`
+                      }
                       alt={stat.image_name}
                       className="w-full h-full object-contain"
                     />
