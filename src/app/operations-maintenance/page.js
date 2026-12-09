@@ -1,4 +1,5 @@
 import InnerBanner from "@/components/Inner-banner";
+import OMPage from "@/components/OM-Page";
 import OM2Page from "@/components/OM2-Page";
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function OperationsMaintenance2() {
         bgImage="/images/operation-banner.svg"
       />
       <OM2Page />
+      {/* <OMPage /> */}
     </>
   );
 }

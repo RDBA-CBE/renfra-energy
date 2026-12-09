@@ -446,6 +446,51 @@ const SOLUTIONS_DATA = {
   },
 };
 
+const STATIC_BANNER_STATS = {
+  solar: [
+    {
+      label: "Ongoing Projects",
+      number: "83 MW",
+      subtext: "Projects in progress",
+      link: "/projects?status=ongoing",
+    },
+    {
+      label: "Installed Capacity",
+      number: "425.85 MW",
+      subtext: "Projects completed",
+      link: "/projects?status=completed",
+    },
+  ],
+  wind: [
+    {
+      label: "Ongoing Projects",
+      number: "480 MW",
+      subtext: "Projects in progress",
+      link: "/projects?status=ongoing",
+    },
+    {
+      label: "Installed Capacity",
+      number: "56.1 MW",
+      subtext: "Projects completed",
+      link: "/projects?status=completed",
+    },
+  ],
+  storage: [
+    {
+      label: "Ongoing Projects",
+      number: "5.015 MWh",
+      subtext: "Projects in progress",
+      link: "/projects?status=ongoing",
+    },
+    {
+      label: "Installed Capacity",
+      number: "3.42 MWh",
+      subtext: "Projects completed",
+      link: "/projects?status=completed",
+    },
+  ],
+};
+
 const UUID_KEY_MAP = {
   "ZGEwMjQxODktZDdiYi00YTYyLTkxNWYtMWQxMjIyMWZmYjgz": "solar",
   "NDM2YmYyYmEtZmI4Ni00OTVlLTkxMWQtYThjOTBmY2VhZGEx": "wind",
@@ -621,6 +666,7 @@ function SolutionInnerContent() {
     };
   }, [solutionKey, apiData]);
 
+  const bannerStats = STATIC_BANNER_STATS[solutionKey] || currentSolution.stats;
   const apiImages = apiData?.data?.image || [];
   const rightColumnImage = apiImages[0]?.file_path
     ? `${BASE_URL}${apiImages[0].file_path}`
@@ -759,17 +805,17 @@ function SolutionInnerContent() {
                     </div>
                     <div>
                       <p className="text-white/85 text-xs font-semibold">
-                        {currentSolution.stats[0]?.label || "Ongoing Projects"}
+                        {bannerStats[0]?.label || "Ongoing Projects"}
                       </p>
                       <p className="text-white font-extrabold text-xl sm:text-4xl leading-tight my-0.5">
-                        {currentSolution.stats[0]?.number || "12"}
+                        {bannerStats[0]?.number || "12"}
                       </p>
                       <div
                         
                         className="flex items-center gap-1 text-white/75 hover:text-white text-xs font-medium transition-colors"
                       >
-                        <span>{currentSolution.stats[0]?.subtext || ""}</span>
-                        {currentSolution.stats[0]?.subtext && <span className="text-emerald-400 text-sm">→</span>}
+                        <span>{bannerStats[0]?.subtext || ""}</span>
+                        {bannerStats[0]?.subtext && <span className="text-emerald-400 text-sm">→</span>}
                       </div>
                     </div>
                   </div>
@@ -778,26 +824,28 @@ function SolutionInnerContent() {
                   <div className="w-px h-14 sm:h-16 bg-white/20" />
 
                   {/* Stat 2: Installed Projects */}
-                  { currentSolution.stats[1]?.label && <div className="flex items-center gap-3 sm:gap-4">
+                  { bannerStats[1]?.label && <div className="flex items-center gap-3 sm:gap-4">
                     <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[#48bb78] text-white flex items-center justify-center shrink-0 shadow-sm">
                       {solutionKey === "wind" ? (
                         <WindTurbineIcon className="w-5 h-5 text-white" />
+                      ) : solutionKey === "storage" ? (
+                        <BatteryStorageIcon className="w-5 h-5 text-white" />
                       ) : (
                         <SolarGridIcon className="w-5 h-5 text-white" />
                       )}
                     </div>
                     <div>
                       <p className="text-white/85 text-xs font-semibold">
-                        {currentSolution.stats[1]?.label || ""}
+                       {bannerStats[1]?.label || ""}
                       </p>
                       <p className="text-white font-extrabold text-xl sm:text-4xl leading-tight my-0.5">
-                        {currentSolution.stats[1]?.number || ""}
+                       {bannerStats[1]?.number || ""}
                       </p>
                       <Link
-                        href={currentSolution.stats[1]?.link || "/projects"}
+                       href={bannerStats[1]?.link || "/projects"}
                         className="flex items-center gap-1 text-white/75 hover:text-white text-xs font-medium transition-colors"
                       >
-                        <span>{currentSolution.stats[1]?.subtext || "Projects completed"}</span>
+                       <span>{bannerStats[1]?.subtext || "Projects completed"}</span>
                         <span className="text-emerald-400 text-sm">→</span>
                       </Link>
                     </div>

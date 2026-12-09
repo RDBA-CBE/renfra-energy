@@ -491,11 +491,12 @@ export default function AboutUsSection() {
     { value: "425.85MW", sub: "(551.934MWp)", label: "Solar Project",  icon: "solar" },
     { value: "56.1MW",   sub: null,           label: "Wind Project",   icon: "wind" },
     { value: "3.42MWh",  sub: null,           label: "Battery Energy", icon: "battery" },
-    { value: "497.95MW", sub: "(572.634MWp)", label: "Total O&M", icon: "om" },
-  ].map(({ value, sub, label, icon }) => ({
+    { value: "497.95MW", sub: "(572.634MWp)", label: "Total O&M", sublabel: "Captive O&M (In-house O&M)", icon: "om" },
+  ].map(({ value, sub, label, sublabel, icon }) => ({
     value,
     title: label,
     sub,
+    sublabel,
     icon,
   }));
   // Animation variants for Framer Motion
@@ -649,6 +650,11 @@ export default function AboutUsSection() {
                   <p className="text-sm md:text-base text-[#293E52] mt-1">
                     {stat.title}
                   </p>
+                  {stat.sublabel && (
+                    <p className="text-[13px] text-[#3AB257] font-semibold mt-1 leading-snug">
+                      {stat.sublabel}
+                    </p>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -674,7 +680,7 @@ export default function AboutUsSection() {
                 </div>
                 <div>
                   <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#3CA948]">
-                    O&amp;M Take Over
+                    O&amp;M Take Over (Outsourced / Acquired)
                   </p>
                   <p className="text-3xl font-bold leading-none tracking-tight text-[#293E52] sm:text-4xl">
                     <AnimatedCounter value="16MW" />
@@ -694,11 +700,19 @@ export default function AboutUsSection() {
                   Operations &amp; Maintenance
                 </p>
                 <h3 className="mt-3 text-xl font-bold leading-snug sm:text-2xl">
-                  Capacity taken over from existing renewable installations
+                  O&M Takeover from Third-Party Operators
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
-                  Dedicated operations and maintenance for renewable assets.
+                <p className="mt-3  text-sm leading-relaxed text-white/65">
+                  Renewable assets acquired and managed from existing third-party operators.
                 </p>
+                {/* <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white/80">
+                    Outsourced O&amp;M (Acquired O&amp;M)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white/80">
+                    Third Party O&amp;M
+                  </span>
+                </div> */}
               </div>
             </div>
           </div>

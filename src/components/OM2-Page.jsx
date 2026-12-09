@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
   BarChart3,
@@ -58,6 +62,284 @@ const sectors = [
   { icon: Factory, title: "Captive and group captive solar projects" },
   { icon: Activity, title: "IPPs, developers, and asset owners" },
 ];
+
+const omMetrics = [
+  {
+    takeover: false,
+    label: "Total O&M",
+    value: 497.95,
+    decimals: 2,
+    capacity: 572.634,
+    capacityDecimals: 3,
+    serviceModel: "Captive O&M (In-house O&M)",
+    theme: {
+      surface: "bg-emerald-50",
+      border: "border-emerald-200/80",
+      accent: "text-emerald-800",
+      metric: "text-emerald-800",
+      tag: "border-emerald-300 bg-emerald-100/80 text-emerald-800",
+      orbit: "border-emerald-500/70",
+      dot: "bg-emerald-500 shadow-[0_0_10px_3px_rgba(58,178,87,0.6)]",
+    },
+  },
+  {
+    takeover: true,
+    label: "O&M Takeover",
+    value: 16,
+    decimals: 0,
+    capacity: 20.7,
+    capacityDecimals: 1,
+    serviceModel: "Outsourced O&M · Third Party O&M",
+    theme: {
+      surface: "bg-sky-50",
+      border: "border-sky-200/80",
+      accent: "text-sky-800",
+      metric: "text-sky-800",
+      tag: "border-sky-300 bg-sky-100/80 text-sky-800",
+      orbit: "border-sky-500/70",
+      dot: "bg-sky-500 shadow-[0_0_10px_3px_rgba(50,154,205,0.6)]",
+    },
+  },
+];
+
+function OandMMetricIcon({ takeover, shouldReduceMotion }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      className="w-full h-full"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* ─────────────────────────────
+        GREEN GEAR
+        Fixed position
+        Rotates only around itself
+    ───────────────────────────── */}
+      <g transform="translate(21 44)">
+        <motion.g
+          animate={{ rotate: 360 }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <g transform="scale(0.7)">
+            {/* Gear teeth */}
+            <path
+              d="
+            M-3 -18
+            L3 -18
+            L4 -14
+            L8 -13
+            L11 -16
+            L16 -11
+            L13 -8
+            L15 -4
+            L19 -3
+            L19 3
+            L15 4
+            L13 8
+            L16 11
+            L11 16
+            L8 13
+            L4 15
+            L3 19
+            L-3 19
+            L-4 15
+            L-8 13
+            L-11 16
+            L-16 11
+            L-13 8
+            L-15 4
+            L-19 3
+            L-19 -3
+            L-15 -4
+            L-13 -8
+            L-16 -11
+            L-11 -16
+            L-8 -13
+            L-4 -14
+            Z
+          "
+              fill="#3AB257"
+            />
+
+            {/* Gear body */}
+            <circle cx="0" cy="0" r="11" fill="#3AB257" />
+
+            {/* Gear hole */}
+            <circle cx="0" cy="0" r="4" fill="white" />
+          </g>
+        </motion.g>
+      </g>
+
+      {/* ─────────────────────────────
+        BLUE WRENCH
+        Static
+    ───────────────────────────── */}
+     <g transform="translate(7 5)">
+
+      <g transform="scale(0.9)">
+        {/* Wrench body */}
+        <path
+          d="
+          M11 9
+          C7 13 7 20 11 24
+          C15 28 21 28 25 24
+
+          L49 48
+
+          C51 50 54 50 56 48
+          C58 46 58 43 56 41
+
+          L32 17
+
+          C35 12 34 7 30 4
+          C26 1 20 2 16 5
+
+          L22 11
+          L17 16
+          Z
+        "
+          fill="#1a4fa0"
+        />
+
+        {/* Wrench opening */}
+        <path
+          d="
+          M16 5
+          L22 11
+          L17 16
+          L11 10
+          C12 8 14 6 16 5
+          Z
+        "
+          fill="white"
+        />
+
+        {/* Green handle highlight */}
+        <path
+          d="M27 22 L49 44"
+          stroke="#3AB257"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        </g>
+      </g>
+
+      {/* ─────────────────────────────
+        GREEN SCREWDRIVER
+        Static
+    ───────────────────────────── */}
+      <g transform="translate(5 2)">
+
+      <g transform="scale(0.95)">
+        {/* Handle */}
+        <rect x="39" y="6" width="13" height="19" rx="5" fill="#1a4fa0" />
+
+        {/* Green center */}
+        <rect x="42" y="9" width="7" height="13" rx="3" fill="#3AB257" />
+
+        {/* Shaft */}
+        <path
+          d="M45.5 25 V49"
+          stroke="#1a4fa0"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+
+        {/* Tip */}
+        <path d="M43 49 L48 49 L45.5 57 Z" fill="#1a4fa0" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+function OandMMetricArtwork({ takeover, theme }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white/70 sm:h-28 sm:w-28">
+      <motion.div
+        className={`absolute inset-0 rounded-full border-2 border-dashed ${theme.orbit}`}
+        animate={shouldReduceMotion ? {} : { rotate: 360 }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+      />
+      <motion.div
+        className="absolute inset-0"
+        animate={shouldReduceMotion ? {} : { rotate: 360 }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+      >
+        <span className={`absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${theme.dot}`} />
+      </motion.div>
+      <div className="relative z-10 h-14 w-14 sm:h-16 sm:w-16">
+        <OandMMetricIcon takeover={takeover} shouldReduceMotion={shouldReduceMotion} />
+      </div>
+    </div>
+  );
+}
+
+function AnimatedCounter({ value, decimals }) {
+  const [count, setCount] = useState(0);
+  const counterRef = useRef(null);
+
+  useEffect(() => {
+    let animationFrame;
+    let hasStarted = false;
+    let observer;
+
+    const startAnimation = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setCount(value);
+        return;
+      }
+
+      const duration = 2000;
+      let startTime;
+      const animate = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        setCount(Number((value * easedProgress).toFixed(decimals)));
+
+        if (progress < 1) {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) startAnimation();
+      }, { threshold: 0.35 });
+      if (counterRef.current) observer.observe(counterRef.current);
+    } else {
+      startAnimation();
+    }
+
+    return () => {
+      observer?.disconnect();
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [value, decimals]);
+
+  return (
+    <span ref={counterRef}>
+      {count.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
+    </span>
+  );
+}
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
@@ -142,6 +424,42 @@ export default function OM2Page() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
+          <div className="mb-16 grid gap-5 lg:grid-cols-2">
+            {omMetrics.map(({ takeover, label, value, decimals, capacity, capacityDecimals, serviceModel, theme }) => (
+              <article
+                key={label}
+                className={`group relative overflow-hidden rounded-3xl border ${theme.border} ${theme.surface} p-5 shadow-[0_8px_30px_-18px_rgba(41,62,82,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(41,62,82,0.32)] sm:p-8`}
+              >
+                <div className="relative z-10 flex min-h-44 items-center justify-between gap-3 sm:min-h-48 sm:gap-5">
+                  <div className="min-w-0 flex-1">
+                    <div>
+                      <p className={`text-xs font-bold uppercase tracking-[0.16em] ${theme.accent}`}>
+                        {label}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:mt-6 sm:gap-x-3">
+                      <p className={`text-3xl font-extrabold leading-none tracking-tight sm:text-4xl lg:text-5xl ${theme.metric}`}>
+                        <AnimatedCounter value={value} decimals={decimals} />
+                      </p>
+                      <span className={`text-3xl font-bold sm:text-4xl lg:text-5xl ${theme.metric}`}>
+                        MW
+                      </span>
+                    </div>
+                    <p className="mt-2 text-lg font-bold text-gray-800">
+                      (<AnimatedCounter value={capacity} decimals={capacityDecimals} /> MWp)
+                    </p>
+
+                    <span className={`mt-4 inline-flex max-w-full rounded-xl border px-3 py-1.5 text-[14px] font-semibold leading-snug ${theme.tag} sm:mt-5 sm:text-sm`}>
+                      {serviceModel}
+                    </span>
+                  </div>
+
+                  <OandMMetricArtwork takeover={takeover} theme={theme} />
+                </div>
+              </article>
+            ))}
+          </div>
           <SectionHeading
             eyebrow="End-to-end support"
             title="Our Solar O&M Services"
