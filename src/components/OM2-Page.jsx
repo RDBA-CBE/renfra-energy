@@ -89,7 +89,7 @@ const omMetrics = [
     decimals: 0,
     capacity: 20.7,
     capacityDecimals: 1,
-    serviceModel: "Outsourced O&M · Third Party O&M",
+    serviceModel: "Outsourced O&M (Acquired O&M)",
     theme: {
       surface: "bg-sky-50",
       border: "border-sky-200/80",
@@ -422,7 +422,7 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-14 sm:py-14">
         <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <div className="mb-16 grid gap-5 lg:grid-cols-2">
             {omMetrics.map(({ takeover, label, value, decimals, capacity, capacityDecimals, serviceModel, theme }) => (
@@ -488,7 +488,7 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf8] py-16 sm:py-20">
+      <section className="bg-[#f7faf8] py-14 sm:py-14">
         <div className="mx-auto grid max-w-[85rem] gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16 lg:px-8 2xl:max-w-[90rem]">
           <div>
             <SectionHeading
@@ -513,7 +513,7 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-14 sm:py-14">
         <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Outcomes that matter"
@@ -538,7 +538,7 @@ export default function OM2Page() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf8] py-16 sm:py-20">
+      <section className="bg-[#f7faf8] py-14 sm:py-14">
         <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8 2xl:max-w-[90rem]">
           <SectionHeading
             eyebrow="Solar asset expertise"

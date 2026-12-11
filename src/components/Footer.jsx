@@ -459,21 +459,21 @@ export default function Footer() {
 
         {/* Mobile image - visible only on mobile (< 768px) */}
         <img
-          src="/images/Mobile-Footer.gif"
+          src="/images/footer-gif-mbl.gif"
           alt="Curved Top"
           className="absolute top-1 left-0 w-full md:hidden -translate-y-full"
         />
 
         {/* Tablet image - visible only on tablet (768px - 1023px) */}
         <img
-          src="/images/Tab-footer.gif"
+          src="/images/footer-gif-tab.gif"
           alt="Curved Top"
           className="absolute top-1 left-0 w-full hidden md:block lg:hidden -translate-y-full"
         />
 
         {/* Desktop image - visible only on desktop (1024px and above) */}
         <img
-          src="/images/Desktop-footer1.gif"
+          src="/images/footer-gif.gif"
           alt="Curved Top"
           className="absolute top-1 left-0 w-full hidden lg:block -translate-y-full"
         />

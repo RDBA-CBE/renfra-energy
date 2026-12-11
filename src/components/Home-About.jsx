@@ -679,8 +679,8 @@ export default function AboutUsSection() {
                   </div>
                 </div>
                 <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#3CA948]">
-                    O&amp;M Take Over (Outsourced / Acquired)
+                  <p className="mb-2 text-sm font-bold text-[#3CA948]">
+                    O&amp;M Take Over - <span className="text-[#293E52]">Outsourced (Acquired O & M)</span>
                   </p>
                   <p className="text-3xl font-bold leading-none tracking-tight text-[#293E52] sm:text-4xl">
                     <AnimatedCounter value="16MW" />
