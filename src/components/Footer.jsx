@@ -490,7 +490,7 @@ export default function Footer() {
                   className="h-40 w-40 object-contain"
                 /><br/><br/>
                 <img
-                  src="/images/Certification-Badge_.png.webp"
+                  src="/images/great-cert.png"
                   alt="Great Place to Work Certified, India, April 2026–April 2027"
                   className="h-36 w-20 shrink-0 object-contain"
                   loading="lazy"

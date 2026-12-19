@@ -106,7 +106,7 @@ export default function PSSPage() {
   return (
     <main className="bg-white text-[#1A2C3B]">
       <InnerBannersol
-        title="Power Substation & Transmission Infrastructure"
+        title="Pooling Substation & Transmission Infrastructure"
         bgImage="/images/pss/pss-1.jpeg"
       />
 
