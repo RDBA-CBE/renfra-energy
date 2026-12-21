@@ -158,7 +158,7 @@ function PositioningStatement() {
         <div className="bg-[#f0f9ff] border border-[#d0e8f8] rounded-2xl p-5 flex items-start gap-3.5">
           <span className="text-4xl font-serif text-[#329ACD] leading-none select-none shrink-0">&ldquo;</span>
           <p className="text-sm sm:text-base text-[#173b42] font-medium leading-relaxed italic pt-1">
-            Our operational infrastructure includes 4 × 110/33 kV Power Substations (PSS)
+            Our operational infrastructure includes 4 × 110/33 kV Pooling Substations (PSS)
             supporting the portfolio's electrical evacuation and grid-interface requirements.
           </p>
         </div>
@@ -168,7 +168,7 @@ function PositioningStatement() {
           { icon: Sun,                   val: "432.9 MW AC",   sub: "Operational Capacity" },
           { icon: Zap,                   val: "553.5 MW DC",   sub: "Installed Capacity" },
           { icon: MapPin,                val: "24 Sites",      sub: "Tamil Nadu" },
-          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Power Substations" },
+          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Pooling Substations" },
         ].map((s, i) => {
           const Icon = s.icon;
           return (
@@ -279,7 +279,7 @@ function OperationalPortfolio() {
     { label: "Operational Solar Capacity – DC", value: "553.5 MW" },
     { label: "Operational Sites",               value: "24 Sites" },
     { label: "Primary Region",                  value: "Tamil Nadu" },
-    { label: "Power Substations",               value: "4 × 110/33 kV PSS" },
+    { label: "Pooling Substations",               value: "4 × 110/33 kV PSS" },
     { label: "O&M Scope",                       value: "Solar Plant Operations & Maintenance" },
     { label: "Testing Capability",              value: "In-House & Specialized Third-Party" },
     { label: "Advanced Inspection",             value: "Drone Thermography & Visual Inspection" },
@@ -322,7 +322,7 @@ function OperationalPortfolio() {
           { icon: Sun,                   val: "432.9 MW",      sub: "AC Capacity" },
           { icon: Zap,                   val: "553.5 MW",      sub: "DC Capacity" },
           { icon: MapPin,                val: "24",            sub: "Operational Sites" },
-          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Power Substations" },
+          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Pooling Substations" },
         ].map((s, i) => {
           const Icon = s.icon;
           return (
@@ -823,7 +823,7 @@ function ElectricalTesting() {
           </p>
           <p className="text-sm sm:text-base text-white/80 leading-relaxed mt-2">
             This includes equipment health assessment and verification associated with
-            4 × 110/33 kV Power Substations (PSS), as applicable to the project scope.
+            4 × 110/33 kV Pooling Substations (PSS), as applicable to the project scope.
           </p>
         </div>
       </div>
@@ -1038,7 +1038,7 @@ function ExperienceSummary() {
     { area: "Operational Solar Portfolio – AC",     value: "432.9 MW" },
     { area: "Operational Solar Portfolio – DC",     value: "553.5 MW" },
     { area: "Operational Sites",                    value: "24 Sites" },
-    { area: "Power Substations",                    value: "4 × 110/33 kV PSS" },
+    { area: "Pooling Substations",                    value: "4 × 110/33 kV PSS" },
     { area: "Advanced Inspection",                  value: "Drone Thermography & Visual Inspection" },
     { area: "Equipment Testing & Health Assessment", value: "450 MW" },
     { area: "Testing Model",                        value: "In-House + Specialized Third-Party" },
@@ -1075,7 +1075,7 @@ function ExperienceSummary() {
           { icon: Sun,                   val: "432.9 MW AC", sub: "Operational Solar Portfolio",           color: "bg-[#3AB257]" },
           { icon: Zap,                   val: "553.5 MW DC", sub: "Installed Solar Capacity",              color: "bg-[#329ACD]" },
           { icon: MapPin,                val: "24 Sites",    sub: "Operational Presence Across Tamil Nadu", color: "bg-[#8b5cf6]" },
-          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Power Substations",                  color: "bg-[#f59e0b]" },
+          { icon: TransmissionTowerIcon, val: "4 × 110/33 kV", sub: "Pooling Substations",                  color: "bg-[#f59e0b]" },
           { icon: Settings,              val: "450 MW",      sub: "Equipment Testing & Health Assessment", color: "bg-[#ef4444]" },
         ].map((h, i) => {
           const Icon = h.icon;
@@ -1102,7 +1102,7 @@ function WebsiteHighlights() {
     { val: "432.9 MW AC",            sub: "Operational Solar Portfolio",           icon: Sun,                   color: "from-[#3AB257] to-[#2d9647]" },
     { val: "553.5 MW DC",            sub: "Installed Solar Capacity",               icon: Zap,                   color: "from-[#329ACD] to-[#2580b0]" },
     { val: "24 Sites",               sub: "Operational Presence Across Tamil Nadu", icon: MapPin,                color: "from-[#8b5cf6] to-[#7c3aed]" },
-    { val: "4 × 110/33 kV",          sub: "Power Substations",                     icon: TransmissionTowerIcon, color: "from-[#f59e0b] to-[#d97706]" },
+    { val: "4 × 110/33 kV",          sub: "Pooling Substations",                     icon: TransmissionTowerIcon, color: "from-[#f59e0b] to-[#d97706]" },
     { val: "Drone Thermography",     sub: "Advanced Solar Asset Inspection",        icon: Eye,                   color: "from-[#14b8a6] to-[#0d9488]" },
     { val: "450 MW",                 sub: "Equipment Testing & Health Assessment",  icon: Settings,              color: "from-[#ef4444] to-[#dc2626]" },
     { val: "In-House + Third-Party", sub: "Testing & Diagnostic Capability",        icon: ShieldCheck,           color: "from-[#193F3D] to-[#1a4f4c]" },

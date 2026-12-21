@@ -120,7 +120,7 @@ export default function PSSPage() {
             Powering Renewable Energy with Reliable Grid Connectivity
           </h3>
           <p>
-            ReNfra Energy delivers power substation and transmission infrastructure solutions that support the reliable evacuation of renewable energy from solar and wind power projects to the grid. Our capabilities cover substation development, high-voltage transmission lines, power transformer installation, switchyard infrastructure and grid connectivity.
+            ReNfra Energy delivers Pooling Substation & Transmission Infrastructure solutions that support the reliable evacuation of renewable energy from solar and wind power projects to the grid. Our capabilities cover substation development, high-voltage transmission lines, power transformer installation, switchyard infrastructure and grid connectivity.
           </p>
           <p>
             From project planning and engineering to procurement, construction, testing and commissioning, we work to develop safe, efficient and scalable power evacuation systems tailored to project needs. Our experience across 110kV substations, 33kV networks, transmission-line infrastructure and transformer augmentation supports renewable energy projects through critical grid-connection stages.
@@ -254,7 +254,7 @@ export default function PSSPage() {
 
       <section className="mx-auto max-w-[85rem] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20 2xl:max-w-[90rem]">
         <div className="overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#153849,#1d5a68)] px-6 py-12 text-center text-white sm:px-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#86d6a1]">Power Substation &amp; Transmission Infrastructure</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#86d6a1]">Pooling Substation &amp; Transmission Infrastructure</p>
           <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl">
             Building the Infrastructure That Powers Renewable Growth
           </h2>

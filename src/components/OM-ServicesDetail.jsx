@@ -144,7 +144,7 @@ const electricalEquipmentList = [
   "Control circuits & secondary wiring",
   "Auxiliary systems & UPS supplies",
   "Substation equipment & isolators",
-  "PSS equipment (Power Substation)",
+  "PSS equipment (Pooling Substation)",
 ];
 
 // 10. Relay & Protection Testing Activities (9 items)
@@ -200,7 +200,7 @@ const portfolioSummary = [
   { particular: "Operational Solar Capacity - AC", value: "432.9 MW" },
   { particular: "Operational Solar Capacity - DC", value: "553.5 MW" },
   { particular: "Operational Sites", value: "24 Sites Across Tamil Nadu" },
-  { particular: "Power Substations (PSS)", value: "4 × 110/33 kV Power Substations" },
+  { particular: "Pooling Substations (PSS)", value: "4 × 110/33 kV Pooling Substations" },
   { particular: "Equipment Testing & Health Assessment", value: "450 MW Completed" },
   { particular: "Advanced Inspection Capability", value: "Drone Thermography & IV Curve Testing" },
   { particular: "Service Delivery Model", value: "Integrated In-House + Specialized Third-Party" },
@@ -463,7 +463,7 @@ export default function OMServicesDetail() {
               <h3 className="text-2xl sm:text-3xl font-extrabold mt-1">450 MW Tested &amp; Assessed</h3>
               <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
                 Covering critical electrical equipment across renewable energy assets, including verification associated
-                with 4 × 110/33 kV Power Substations (PSS).
+                with 4 × 110/33 kV Pooling Substation (PSS).
               </p>
             </div>
             <Link

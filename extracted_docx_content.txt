@@ -4,7 +4,7 @@ Powering Performance. Protecting Assets. Delivering Reliability.
 Renfra Energy delivers integrated Renewable Energy Operations &amp; Maintenance (O&amp;M), Asset Management, Inspection, Testing and Specialized Technical Services.
 With an operational portfolio of 432.9 MW AC / 553.5 MW DC across 24 sites in Tamil Nadu, our experienced site teams and technical professionals combine field expertise, advanced inspection technologies, electrical testing, performance analytics and specialized repair capabilities to support renewable energy assets throughout their operational lifecycle.
 Our capabilities combine in-house technical expertise with specialized third-party testing services, providing comprehensive support focused on plant availability, performance optimization, equipment reliability and long-term asset health.
-Our operational infrastructure includes 4 × 110/33 kV Power Substations (PSS) supporting the portfolio's electrical evacuation and grid-interface requirements.
+Our operational infrastructure includes 4 × 110/33 kV Pooling Substations (PSS) supporting the portfolio's electrical evacuation and grid-interface requirements.
 2. O&amp;M PORTFOLIO
 2.1 Operations &amp; Maintenance
 Renfra Energy provides comprehensive Operations &amp; Maintenance (O&amp;M) and Asset Management Services for utility-scale solar assets, with a focus on maximizing plant availability, optimizing generation, maintaining equipment reliability and extending asset life.
@@ -46,7 +46,7 @@ Operational Sites
 24 Sites
 Primary Region
 Tamil Nadu
-Power Substations
+Pooling Substations
 4 × 110/33 kV PSS
 O&amp;M Scope
 Solar Plant Operations &amp; Maintenance
@@ -179,7 +179,7 @@ Substation equipment
 PSS equipment 
 Experience
 450 MW of equipment testing and health assessment activities completed by our team, covering critical electrical equipment across renewable energy assets.
-This includes equipment health assessment and verification associated with 4 × 110/33 kV Power Substations (PSS), as applicable to the project scope.
+This includes equipment health assessment and verification associated with 4 × 110/33 kV Pooling Substations (PSS), as applicable to the project scope.
 10. RELAY &amp; PROTECTION SYSTEM TESTING
 Our dedicated technical team supports inspection, testing and verification of electrical protection and control systems.
 Key activities include:
@@ -219,7 +219,7 @@ Operational Solar Portfolio – DC
 553.5 MW
 Operational Sites
 24 Sites
-Power Substations
+Pooling Substations
 4 × 110/33 kV PSS
 Advanced Inspection
 Drone Thermography &amp; Visual Inspection
@@ -235,7 +235,7 @@ PCB Repair, Relay Testing, IV Curve Testing &amp; Drone Thermography
 432.9 MW ACOperational Solar Portfolio
 553.5 MW DCInstalled Solar Capacity
 24 SitesOperational Presence Across Tamil Nadu
-4 × 110/33 kVPower Substations
+4 × 110/33 kVPooling Substations
 Drone ThermographyAdvanced Solar Asset Inspection
 450 MWEquipment Testing &amp; Health Assessment
 In-House + Third-PartyTesting &amp; Diagnostic Capability
