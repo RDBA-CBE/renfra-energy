@@ -105,7 +105,7 @@ function CalloutCard({ project, isHovered, onHover, onLeave }) {
     <div
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
-      className={`cursor-pointer rounded-xl bg-white border px-2 py-1.5 text-center transition-all duration-200 ${
+      className={`cursor-pointer rounded-xl bg-white border px-2 lg:px-1.5 xl:px-2.5 py-1.5 text-center transition-all duration-200 ${
         isHovered
           ? "border-[#15803D] ring-2 ring-[#15803D]/25 shadow-lg scale-105"
           : "border-slate-800/80 hover:border-slate-900 shadow-sm hover:shadow"
@@ -118,10 +118,10 @@ function CalloutCard({ project, isHovered, onHover, onLeave }) {
           <WindArtworkIcon className="w-5 h-5" spinning={isHovered} />
         )}
       </div>
-      <p className="text-[11px] font-bold text-[#1E3A8A] leading-tight break-words">
+      <p className="text-[11px] lg:text-[10px] xl:text-[11px] font-bold text-[#1E3A8A] leading-tight whitespace-nowrap">
         {project.city}
       </p>
-      <p className="text-[11px] font-extrabold text-[#15803D] leading-tight">
+      <p className="text-[11px] lg:text-[10px] xl:text-[11px] font-extrabold text-[#15803D] leading-tight whitespace-nowrap">
         {project.value}
       </p>
     </div>
@@ -159,7 +159,7 @@ function ProjectMap({ mode = "completed" }) {
       </div>
 
       {/* ================= MAP + SIDE CARDS — desktop (grid: cards | map | cards) ================= */}
-      <div className="my-4 hidden md:grid gap-2" style={{ gridTemplateColumns: "90px 1fr 90px" }}>
+      <div className="my-4 hidden md:grid gap-2 md:grid-cols-[132px_1fr_132px] lg:grid-cols-[116px_1fr_116px] xl:grid-cols-[132px_1fr_132px]">
 
         {/* LEFT CARDS */}
         <div className="flex flex-col gap-2 justify-around">
@@ -210,7 +210,7 @@ function ProjectMap({ mode = "completed" }) {
             })}
           </div>
           {!isCompleted && bottomProject && (
-            <div className="w-[90px]">
+            <div className="w-[132px] lg:w-[116px] xl:w-[132px]">
               <CalloutCard project={bottomProject}
                 isHovered={hoveredId === bottomProject.id}
                 onHover={() => setHoveredId(bottomProject.id)}
@@ -270,7 +270,7 @@ function ProjectMap({ mode = "completed" }) {
             )
           })}
         </div>
-        <div className="w-full grid grid-cols-3 gap-2">
+        <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-2">
           {projects.map((project) => (
             <CalloutCard key={project.id} project={project}
               isHovered={hoveredId === project.id}
